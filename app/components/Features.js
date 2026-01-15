@@ -1,75 +1,140 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
+
 export default function Features() {
+  const cardsRef = useRef([])
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry, index) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              entry.target.classList.remove('opacity-0')
+              entry.target.classList.add('animate-fadeInUp')
+            }, index * 100)
+          }
+        })
+      },
+      { threshold: 0.5 }
+    )
+
+    cardsRef.current.forEach(card => {
+      if (card) observer.observe(card)
+    })
+
+    return () => observer.disconnect()
+  }, [])
+
   const features = [
     {
       title: "UI/UX Kustomisasi",
+      icon: "🎨",
       items: ["Tema khas ITENAS", "Ikon custom", "Wallpaper kampus", "Plymouth boot screen"],
-      color: "blue"
+      gradient: "from-purple-500/20 to-pink-500/20"
     },
     {
       title: "Aplikasi Terpasang",
-      items: ["Firefox", "VLC Media Player", "LibreOffice", "GIMP", "Visual Studio Code"],
-      color: "green"
+      icon: "📦",
+      items: ["Firefox", "VLC Media Player", "LibreOffice", "GIMP", "VS Code"],
+      gradient: "from-green-500/20 to-emerald-500/20"
     },
     {
-      title: "Aplikasi Dihapus",
-      items: ["Thunderbird", "Rhythmbox", "Totem Videos", "Aplikasi bawaan tidak penting"],
-      color: "red"
-    },
-    {
-      title: "Rebranding Sistem",
-      items: ["GRUB theme", "Login screen custom", "MOTD (Message of the Day)", "Nama distro ITENAS"],
-      color: "purple"
-    },
-    {
-      title: "Optimasi Performa",
+      title: "Optimasi Sistem",
+      icon: "⚡",
       items: ["Minimal services", "Driver kompatibel", "Update security", "Konfigurasi jaringan"],
-      color: "yellow"
+      gradient: "from-yellow-500/20 to-orange-500/20"
     },
     {
-      title: "Build & Distribusi",
-      items: ["ISO installer", "Live USB support", "Repository default", "Dokumentasi lengkap"],
-      color: "indigo"
+      title: "Rebranding",
+      icon: "🏷️",
+      items: ["GRUB theme custom", "Login screen ITENAS", "MOTD khusus", "Nama distro"],
+      gradient: "from-blue-500/20 to-cyan-500/20"
+    },
+    {
+      title: "Build & Distro",
+      icon: "🔧",
+      items: ["ISO installer", "Live USB support", "Repository default", "Dokumentasi"],
+      gradient: "from-red-500/20 to-rose-500/20"
+    },
+    {
+      title: "Edukasi",
+      icon: "📚",
+      items: ["Panduan lengkap", "Source code terbuka", "Tutorial modifikasi", "FAQ"],
+      gradient: "from-indigo-500/20 to-violet-500/20"
     }
   ]
 
-  const getColorClass = (color) => {
-    const colors = {
-      blue: "bg-blue-100 text-blue-800",
-      green: "bg-green-100 text-green-800",
-      red: "bg-red-100 text-red-800",
-      purple: "bg-purple-100 text-purple-800",
-      yellow: "bg-yellow-100 text-yellow-800",
-      indigo: "bg-indigo-100 text-indigo-800"
-    }
-    return colors[color] || colors.blue
-  }
-
   return (
-    <section id="features" className="py-20 bg-gray-50">
-      <div className="container mx-auto px-4">
-        <h2 className="text-3xl font-bold text-center mb-4">Modifikasi & Fitur</h2>
-        <p className="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
-          Berbagai penyesuaian yang dilakukan untuk menciptakan pengalaman penggunaan yang optimal
-          sesuai kebutuhan akademik ITENAS.
-        </p>
+    <section id="features" className="py-24 relative overflow-hidden">
+      {/* Background effect */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl h-96 bg-accent/5 rounded-full blur-3xl"></div>
+      
+      <div className="container mx-auto px-4 relative z-10">
+        <div className="text-center mb-16">
+          <div className="inline-block px-4 py-2 rounded-full bg-accent/10 border border-accent/30 text-accent mb-4">
+            Modifikasi & Fitur
+          </div>
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+            Apa Yang Berbeda?
+          </h2>
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+            Berbagai penyesuaian untuk menciptakan pengalaman penggunaan yang optimal sesuai kebutuhan akademik.
+          </p>
+        </div>
         
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {features.map((feature, index) => (
-            <div key={index} className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition">
-              <div className={`inline-block px-3 py-1 rounded-full text-sm font-medium mb-4 ${getColorClass(feature.color)}`}>
-                {feature.title}
+            <div
+              key={index}
+              ref={el => cardsRef.current[index] = el}
+              className="opacity-0 bg-secondary/40 backdrop-blur-sm border border-gray-800 rounded-2xl p-6 hover:border-accent/50 hover:shadow-lg hover:shadow-accent/10 transition-all duration-500 group"
+            >
+              <div className="flex items-start mb-6">
+                <div className={`w-14 h-14 rounded-xl ${feature.gradient} flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300`}>
+                  <span className="text-2xl">{feature.icon}</span>
+                </div>
+                <h3 className="text-xl font-bold text-white pt-2">{feature.title}</h3>
               </div>
               
-              <ul className="space-y-2">
+              <ul className="space-y-3">
                 {feature.items.map((item, idx) => (
-                  <li key={idx} className="flex items-start">
-                    <svg className="w-5 h-5 text-green-500 mr-2 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                  <li key={idx} className="flex items-center text-gray-300 group/item">
+                    <svg className="w-5 h-5 text-accent mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
-                    <span className="text-gray-700">{item}</span>
+                    <span className="group-hover/item:text-white transition-colors">{item}</span>
                   </li>
                 ))}
               </ul>
+              
+              <div className="mt-6 pt-6 border-t border-gray-800">
+                <button className="text-accent hover:text-orange-400 font-medium flex items-center text-sm group/btn">
+                  Detail lebih lanjut
+                  <svg className="w-4 h-4 ml-2 transform group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+        
+        {/* Stats */}
+        <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6">
+          {[
+            { value: "100%", label: "Open Source", desc: "Free to modify" },
+            { value: "50+", label: "Package", desc: "Pre-installed" },
+            { value: "2.8GB", label: "ISO Size", desc: "Compact" },
+            { value: "v1.0", label: "Stable", desc: "Latest release" }
+          ].map((stat, idx) => (
+            <div key={idx} className="text-center p-6 bg-secondary/30 rounded-2xl border border-gray-800 hover:border-accent/30 transition-all duration-300">
+              <div className="text-3xl font-bold bg-gradient-to-r from-accent to-orange-400 bg-clip-text text-transparent">
+                {stat.value}
+              </div>
+              <div className="text-lg font-semibold text-white mt-2">{stat.label}</div>
+              <div className="text-sm text-gray-400">{stat.desc}</div>
             </div>
           ))}
         </div>
