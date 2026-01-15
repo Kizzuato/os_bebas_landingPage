@@ -198,9 +198,11 @@ export default function Team() {
                 <div className="text-gray-300">Institut Teknologi Nasional</div>
                 <div className="text-gray-400 mt-2">Bandung, Jawa Barat</div>
                 
-                <button className="mt-8 w-full border-2 border-accent text-accent py-3 rounded-lg font-semibold hover:bg-accent/10 transition-all duration-300">
-                  Kunjungi Website ITENAS
-                </button>
+                <a href="https://www.itenas.ac.id/" target="_blank" rel="noopener noreferrer">
+                  <button className="mt-8 w-full border-2 border-accent text-accent py-3 rounded-lg font-semibold hover:bg-accent/10 transition-all duration-300">
+                    Kunjungi Website ITENAS
+                  </button>
+                </a>
               </div>
             </div>
           </div>

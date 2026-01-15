@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { Book, Code, BookOpen, Wrench } from 'lucide-react'
+import { Book, Code, BookOpen, Wrench, Video } from 'lucide-react'
 
 export default function Documentation() {
   const itemsRef = useRef([])
@@ -32,8 +32,8 @@ export default function Documentation() {
   const resources = [
     {
       title: "Laporan Lengkap",
-      desc: "PDF dokumentasi proyek secara detail",
-      size: "15 MB",
+      desc: "PDF dokumentasi Laporan Proyek Kelompok 4",
+      size: "PDF",
       icon: Book,
       color: "from-blue-500/20 to-cyan-500/20"
     },
@@ -42,6 +42,13 @@ export default function Documentation() {
       desc: "Repository GitHub dengan semua script",
       size: "Git",
       icon: Code,
+      color: "from-green-500/20 to-emerald-500/20"
+    },
+    {
+      title: "Video Dokumentasi",
+      desc: "Video dokumentasi tentang BEBAS Custom OS",
+      size: "Video",
+      icon: Video,
       color: "from-green-500/20 to-emerald-500/20"
     },
   ]
@@ -99,9 +106,9 @@ export default function Documentation() {
         
         <div className="grid lg:grid-cols-3 gap-8 mb-16">
           {/* Resources */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-6">
             <h3 className="text-2xl font-bold text-white mb-6">Resource Tersedia</h3>
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid md:grid-cols-3 gap-6">
               {resources.map((resource, index) => (
                 <div
                   key={index}
@@ -121,12 +128,12 @@ export default function Documentation() {
                     
                     <div className="flex justify-between items-center pt-4 border-t border-gray-800">
                       <span className="text-gray-400 text-sm">{resource.size}</span>
-                      <button className="text-accent hover:text-orange-400 font-medium flex items-center text-sm group/btn">
+                      {/* <button className="text-accent hover:text-orange-400 font-medium flex items-center text-sm group/btn">
                         Download
                         <svg className="w-4 h-4 ml-2 transform group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                         </svg>
-                      </button>
+                      </button> */}
                     </div>
                   </div>
                 </div>
@@ -135,7 +142,7 @@ export default function Documentation() {
           </div>
           
           {/* Tutorials */}
-          <div>
+          {/* <div>
             <h3 className="text-2xl font-bold text-white mb-6">Tutorial Cepat</h3>
             <div className="space-y-4">
               {tutorials.map((tutorial, index) => (
@@ -159,7 +166,7 @@ export default function Documentation() {
                 </div>
               ))}
             </div>
-          </div>
+          </div> */}
         </div>
         
         {/* FAQ Section */}
