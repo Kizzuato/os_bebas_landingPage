@@ -45,8 +45,8 @@ export default function Footer() {
       { label: 'Disclaimer', href: '#' }
     ],
     Contact: [
-      { label: 'itenas-os@itenas.ac.id', href: 'mailto:itenas-os@itenas.ac.id' },
-      { label: 'Informatika ITENAS', href: 'https://itenas.ac.id' },
+      { label: 'BEBAS-os@BEBAS.ac.id', href: 'mailto:BEBAS-os@BEBAS.ac.id' },
+      { label: 'Informatika BEBAS', href: 'https://BEBAS.ac.id' },
       { label: 'Bandung, Indonesia', href: '#' }
     ]
   }
@@ -76,7 +76,7 @@ export default function Footer() {
                 </div>
                 <div>
                   <div className="text-2xl font-bold bg-gradient-to-r from-accent to-orange-400 bg-clip-text text-transparent">
-                    ITENAS OS
+                    BEBAS OS
                   </div>
                   <div className="text-sm text-gray-400">Custom Operating System</div>
                 </div>
@@ -84,7 +84,7 @@ export default function Footer() {
               
               <p className="text-gray-400 mb-6 max-w-md">
                 Sistem operasi kustom untuk pendidikan tinggi, dikembangkan oleh mahasiswa 
-                Program Studi Informatika ITENAS Bandung sebagai proyek pembelajaran.
+                Program Studi Informatika BEBAS Bandung sebagai proyek pembelajaran.
               </p>
               
               {/* Social links */}
@@ -148,7 +148,7 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div className="text-gray-500 text-sm mb-4 md:mb-0">
               <div className="flex items-center space-x-6">
-                <span>© {new Date().getFullYear()} ITENAS Custom OS Project</span>
+                <span>© {new Date().getFullYear()} BEBAS Custom OS Project</span>
                 <span className="hidden md:inline">•</span>
                 <span>All rights reserved</span>
               </div>

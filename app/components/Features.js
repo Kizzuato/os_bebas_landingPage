@@ -30,39 +30,40 @@ export default function Features() {
 
   const features = [
     {
-      title: "UI/UX Kustomisasi",
-      icon: Palette,
-      items: ["Tema khas ITENAS", "Ikon custom", "Wallpaper kampus", "Plymouth boot screen"],
-      gradient: "from-purple-500/20 to-pink-500/20"
-    },
-    {
-      title: "Aplikasi Terpasang",
+      title: "Bebas & Open Source",
       icon: Package,
-      items: ["Firefox", "VLC Media Player", "LibreOffice", "GIMP", "VS Code"],
+      items: ["Kode sumber terbuka", "Gratis selamanya", "No licensing costs", "Komunitas global"],
       gradient: "from-green-500/20 to-emerald-500/20"
     },
     {
-      title: "Optimasi Sistem",
-      icon: Zap,
-      items: ["Minimal services", "Driver kompatibel", "Update security", "Konfigurasi jaringan"],
-      gradient: "from-yellow-500/20 to-orange-500/20"
-    },
-    {
-      title: "Rebranding",
-      icon: Tag,
-      items: ["GRUB theme custom", "Login screen ITENAS", "MOTD khusus", "Nama distro"],
+      title: "Edukatif",
+      icon: BookMarked,
+      items: ["Tool pembelajaran optimal", "Dokumentasi lengkap", "Tutorial step-by-step", "Resource akademik"],
       gradient: "from-blue-500/20 to-cyan-500/20"
     },
     {
-      title: "Build & Distro",
+      title: "Built dengan Standar",
       icon: Wrench,
-      items: ["ISO installer", "Live USB support", "Repository default", "Dokumentasi"],
+      items: ["Debian LTS base", "GNOME desktop", "Security hardened", "Professional quality"],
       gradient: "from-red-500/20 to-rose-500/20"
     },
     {
-      title: "Edukasi",
-      icon: BookMarked,
-      items: ["Panduan lengkap", "Source code terbuka", "Tutorial modifikasi", "FAQ"],
+      title: "Aksesibel",
+      icon: Palette,
+      items: ["User-friendly UI", "Custom branding BEBAS", "Responsive design", "Mudah dikonfigurasi"],
+      gradient: "from-purple-500/20 to-pink-500/20"
+    },
+    {
+      title: "Ringan & Cepat",
+      icon: Zap,
+      items: ["Minimal footprint", "Fast boot times", "Optimal performance", "Low resource usage"],
+      gradient: "from-yellow-500/20 to-orange-500/20"
+    },
+    {
+      title: "Sustainable",
+      icon: Tag,
+      items: ["Long-term support", "Regular updates", "Active community", "Future-proof"],
+      gradient: "from-indigo-500/20 to-violet-500/20",
       gradient: "from-indigo-500/20 to-violet-500/20"
     }
   ]
@@ -78,10 +79,10 @@ export default function Features() {
             Modifikasi & Fitur
           </div>
           <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
-            Apa Yang Berbeda?
+            Fitur Unggulan BEBAS
           </h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Berbagai penyesuaian untuk menciptakan pengalaman penggunaan yang optimal sesuai kebutuhan akademik.
+            Dirancang untuk memberikan pengalaman terbaik: Bebas, Edukatif, Built dengan Standar, Aksesibel, dan Sustainable.
           </p>
         </div>
         

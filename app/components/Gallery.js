@@ -31,13 +31,13 @@ export default function Gallery() {
   const screenshots = [
     {
       title: "Boot Screen",
-      desc: "Plymouth dengan animasi khas ITENAS",
+      desc: "Plymouth dengan animasi khas BEBAS",
       tags: ["plymouth", "boot"],
       color: "from-purple-500/20 to-pink-500/20"
     },
     {
       title: "Login Screen",
-      desc: "Tampilan login dengan logo ITENAS",
+      desc: "Tampilan login dengan logo BEBAS",
       tags: ["gdm", "login"],
       color: "from-blue-500/20 to-cyan-500/20"
     },
@@ -49,7 +49,7 @@ export default function Gallery() {
     },
     {
       title: "GRUB Menu",
-      desc: "Bootloader dengan tema ITENAS",
+      desc: "Bootloader dengan tema BEBAS",
       tags: ["grub", "bootloader"],
       color: "from-yellow-500/20 to-orange-500/20"
     },
@@ -61,7 +61,7 @@ export default function Gallery() {
     },
     {
       title: "Terminal",
-      desc: "Terminal dengan MOTD ITENAS",
+      desc: "Terminal dengan MOTD BEBAS",
       tags: ["terminal", "cli"],
       color: "from-indigo-500/20 to-violet-500/20"
     }
@@ -82,7 +82,7 @@ export default function Gallery() {
             Galeri Screenshot
           </h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Lihat bagaimana ITENAS Custom OS terlihat setelah berbagai modifikasi dilakukan
+            Lihat bagaimana BEBAS Custom OS terlihat setelah berbagai modifikasi dilakukan
           </p>
         </div>
         
@@ -98,7 +98,7 @@ export default function Gallery() {
                 <div className={`h-48 ${shot.color} relative`}>
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center">
-                      <div className="text-4xl font-bold text-white/90 mb-2">ITENAS OS</div>
+                      <div className="text-4xl font-bold text-white/90 mb-2">BEBAS OS</div>
                       <div className="text-white/70">{shot.title}</div>
                     </div>
                   </div>

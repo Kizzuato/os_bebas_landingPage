@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Link from 'next/link'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -16,24 +17,24 @@ export default function Navbar() {
   return (
     <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'bg-primary/90 backdrop-blur-md py-3 shadow-lg' : 'bg-transparent py-5'}`}>
       <div className="container mx-auto px-4 flex justify-between items-center">
-        <a href="/" className="flex items-center space-x-3 group cursor-pointer">
+        <Link href="/" className="flex items-center space-x-3 group cursor-pointer">
           <div className="w-10 h-10 bg-gradient-to-br from-accent to-orange-500 rounded-lg flex items-center justify-center animate-pulse-glow">
-            <span className="text-white font-bold text-xl">IT</span>
+            <span className="text-white font-bold text-xl">B</span>
           </div>
           <div>
             <div className="text-xl font-bold bg-gradient-to-r from-accent to-orange-400 bg-clip-text text-transparent">
-              ITENAS OS
+              BEBAS OS
             </div>
             <div className="text-xs text-gray-400">Custom Operating System</div>
           </div>
-        </a>
+        </Link>
         
         <div className="hidden md:flex items-center space-x-8">
-          <a href="/#about" className="text-gray-300 hover:text-accent transition-colors duration-200 hover:scale-105">Tentang</a>
-          <a href="/#features" className="text-gray-300 hover:text-accent transition-colors duration-200 hover:scale-105">Fitur</a>
-          <a href="/#gallery" className="text-gray-300 hover:text-accent transition-colors duration-200 hover:scale-105">Galeri</a>
-          <a href="/#download" className="text-gray-300 hover:text-accent transition-colors duration-200 hover:scale-105">Unduh</a>
-          <a href="/#team" className="text-gray-300 hover:text-accent transition-colors duration-200 hover:scale-105">Tim</a>
+          <Link href="/#about" className="text-gray-300 hover:text-accent transition-colors duration-200 hover:scale-105">Tentang</Link>
+          <Link href="/#features" className="text-gray-300 hover:text-accent transition-colors duration-200 hover:scale-105">Fitur</Link>
+          <Link href="/#gallery" className="text-gray-300 hover:text-accent transition-colors duration-200 hover:scale-105">Galeri</Link>
+          <Link href="/#download" className="text-gray-300 hover:text-accent transition-colors duration-200 hover:scale-105">Unduh</Link>
+          <Link href="/#team" className="text-gray-300 hover:text-accent transition-colors duration-200 hover:scale-105">Tim</Link>
         </div>
         
         <a href="/dokumentasi" className="relative overflow-hidden group bg-gradient-to-r from-accent to-orange-500 text-white px-6 py-2.5 rounded-lg font-semibold hover:shadow-lg hover:shadow-orange-500/30 transition-all duration-300">

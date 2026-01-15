@@ -74,7 +74,7 @@ export default function Download() {
               Get Started
             </div>
             <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
-              Unduh ITENAS Custom OS
+              Unduh BEBAS Custom OS
             </h2>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
               Pilih metode instalasi yang sesuai dengan kebutuhan Anda

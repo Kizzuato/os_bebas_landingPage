@@ -1,44 +1,303 @@
-// import Sidebar from "../components/Navbar"
-import CodeBlock from "../components/CodeBlock"
+'use client'
 
-export default function DocsPage() {
+import { useEffect, useState } from 'react'
+import {
+  BookOpen,
+  Download,
+  Settings,
+  Terminal,
+  HelpCircle,
+  ChevronDown,
+  Copy,
+  Check,
+  Zap,
+  Shield,
+  Lightbulb,
+  Users
+} from 'lucide-react'
+
+/* =========================
+   Reusable Code Block
+========================= */
+function CodeBlock({ code, id, language = 'bash', description }) {
+  const [copied, setCopied] = useState(false)
+
+  const copyCode = () => {
+    navigator.clipboard.writeText(code)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+
   return (
-    <main className="max-w-7xl mx-auto px-6 py-24 grid lg:grid-cols-4 gap-12">
-      {/* <Navbar /> */}
+    <div className="mb-4">
+      {description && (
+        <p className="text-gray-300 text-sm mb-2">{description}</p>
+      )}
+      <div className="bg-gray-950 border border-gray-800 rounded-lg overflow-hidden">
+        <div className="flex justify-between items-center px-4 py-3 border-b border-gray-800 bg-gray-900/50">
+          <span className="text-xs font-mono text-gray-500">{language}</span>
+          <button
+            onClick={copyCode}
+            aria-label="Copy code"
+            className="p-1.5 bg-gray-800 hover:bg-gray-700 rounded transition-colors"
+          >
+            {copied ? (
+              <Check className="w-4 h-4 text-green-400" />
+            ) : (
+              <Copy className="w-4 h-4 text-gray-400" />
+            )}
+          </button>
+        </div>
+        <pre className="p-4 overflow-x-auto">
+          <code className="text-gray-300 font-mono text-sm">{code}</code>
+        </pre>
+      </div>
+    </div>
+  )
+}
 
-      <section className="lg:col-span-3 space-y-12">
-        <header>
-          <h1 className="text-4xl font-bold mb-4">
-            Dokumentasi ITENAS OS
+export default function DokumentasiPage() {
+  const [activeTab, setActiveTab] = useState('overview')
+  const [expandedFaq, setExpandedFaq] = useState(null)
+
+  /* =========================
+     Global Animation Observer
+  ========================= */
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('opacity-0')
+            entry.target.classList.add('animate-fadeInUp')
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.1 }
+    )
+
+    const elements = document.querySelectorAll('[data-animate]')
+    elements.forEach((el) => {
+      el.classList.add('opacity-0')
+      observer.observe(el)
+    })
+
+    return () => observer.disconnect()
+  }, [activeTab])
+
+  const tabs = [
+    { id: 'overview', label: 'Pengantar', icon: BookOpen },
+    { id: 'installation', label: 'Instalasi', icon: Download },
+    { id: 'configuration', label: 'Konfigurasi', icon: Settings },
+    { id: 'troubleshooting', label: 'Troubleshooting', icon: Terminal },
+    { id: 'faq', label: 'FAQ', icon: HelpCircle }
+  ]
+
+  /* =========================
+     Render Content
+  ========================= */
+  const renderContent = () => {
+    switch (activeTab) {
+      case 'overview':
+        return (
+          <div className="space-y-8">
+            <div data-animate>
+              <h2 className="text-3xl font-bold text-white mb-4">
+                Tentang BEBAS OS
+              </h2>
+              <p className="text-gray-300 leading-relaxed mb-6">
+                <span className="text-accent font-semibold">
+                  BEBAS (Building Educational Based Accessible System)
+                </span>{' '}
+                adalah sistem operasi Linux modern untuk pembelajaran dan
+                pengembangan teknologi.
+              </p>
+
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-6">
+                  <h3 className="text-green-400 font-semibold flex gap-2 mb-3">
+                    <Lightbulb className="w-5 h-5" /> Filosofi
+                  </h3>
+                  <ul className="space-y-2 text-gray-300 text-sm">
+                    <li>✓ Open-source & gratis</li>
+                    <li>✓ Aksesibel untuk pemula</li>
+                    <li>✓ Ringan & cepat</li>
+                    <li>✓ Fokus edukasi</li>
+                  </ul>
+                </div>
+
+                <div className="bg-blue-500/10 border border-blue-500/30 rounded-lg p-6">
+                  <h3 className="text-blue-400 font-semibold flex gap-2 mb-3">
+                    <Shield className="w-5 h-5" /> Keunggulan
+                  </h3>
+                  <ul className="space-y-2 text-gray-300 text-sm">
+                    <li>✓ Debian LTS base</li>
+                    <li>✓ GNOME Custom</li>
+                    <li>✓ Dev tools siap pakai</li>
+                    <li>✓ Branding kampus</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        )
+
+      case 'installation':
+        return (
+          <div className="space-y-8">
+            <div data-animate>
+              <h2 className="text-3xl font-bold text-white mb-4">
+                Instalasi BEBAS OS
+              </h2>
+              <CodeBlock
+                id="install-1"
+                code="sudo dd if=bebas-os.iso of=/dev/sdX bs=4M status=progress"
+                description="Buat USB bootable (Linux/Mac)"
+              />
+            </div>
+          </div>
+        )
+
+      case 'configuration':
+        return (
+          <div className="space-y-8">
+            <div data-animate>
+              <h2 className="text-3xl font-bold text-white mb-4">
+                Konfigurasi Sistem
+              </h2>
+              <CodeBlock
+                id="config-1"
+                code="sudo dnf upgrade -y"
+                description="Update sistem"
+              />
+            </div>
+          </div>
+        )
+
+      case 'troubleshooting':
+        return (
+          <div className="space-y-6">
+            {['Boot lambat', 'WiFi tidak terdeteksi', 'Masalah grafis'].map(
+              (item, i) => (
+                <div
+                  key={i}
+                  data-animate
+                  className="bg-secondary/40 border border-gray-800 rounded-lg p-6"
+                >
+                  <h3 className="text-accent font-semibold mb-2">{item}</h3>
+                  <code className="text-gray-300 font-mono text-sm">
+                    systemd-analyze blame
+                  </code>
+                </div>
+              )
+            )}
+          </div>
+        )
+
+      case 'faq':
+        return (
+          <div className="space-y-3">
+            {[
+              {
+                q: 'Apakah BEBAS gratis?',
+                a: 'Ya, BEBAS 100% gratis dan open-source.'
+              },
+              {
+                q: 'Bisa dual boot?',
+                a: 'Bisa, GRUB akan mendeteksi Windows otomatis.'
+              }
+            ].map((item, idx) => (
+              <div
+                key={idx}
+                data-animate
+                className="bg-secondary/40 border border-gray-800 rounded-lg overflow-hidden"
+              >
+                <button
+                  onClick={() =>
+                    setExpandedFaq(expandedFaq === idx ? null : idx)
+                  }
+                  className="w-full p-6 flex justify-between items-center text-left"
+                >
+                  <span className="text-white font-semibold">{item.q}</span>
+                  <ChevronDown
+                    className={`w-5 h-5 text-accent transition-transform ${
+                      expandedFaq === idx ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+                {expandedFaq === idx && (
+                  <div className="px-6 pb-6 text-gray-300">{item.a}</div>
+                )}
+              </div>
+            ))}
+          </div>
+        )
+
+      default:
+        return null
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-primary via-secondary to-gray-900 pt-24 pb-12">
+      <div className="container mx-auto px-4">
+        {/* Header */}
+        <div data-animate className="mb-12">
+          <h1 className="text-5xl font-bold mb-4 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
+            Dokumentasi BEBAS OS
           </h1>
-          <p className="text-zinc-400">
-            Panduan instalasi dan penggunaan Custom OS berbasis Linux.
+          <p className="text-xl text-gray-400 max-w-3xl">
+            Panduan instalasi, konfigurasi, dan troubleshooting BEBAS OS
           </p>
-        </header>
+        </div>
 
-        <section>
-          <h2 className="text-2xl font-semibold mb-4">Instalasi Dasar</h2>
-          <p className="text-zinc-400 mb-4">
-            Instal aplikasi menggunakan APT package manager:
-          </p>
+        {/* Tabs */}
+        <div data-animate className="mb-8">
+          <div className="flex flex-wrap gap-2 bg-secondary/40 p-2 rounded-xl border border-gray-800 w-fit">
+            {tabs.map((tab) => {
+              const Icon = tab.icon
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all ${
+                    activeTab === tab.id
+                      ? 'bg-accent text-primary'
+                      : 'text-gray-300 hover:bg-gray-800/50'
+                  }`}
+                >
+                  <Icon className="w-4 h-4" />
+                  <span className="hidden sm:inline">{tab.label}</span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
 
-          <CodeBlock
-            code={`sudo apt update
-sudo apt install vlc`}
-          />
-        </section>
+        {/* Content */}
+        <div className="bg-secondary/40 border border-gray-800 rounded-xl p-8">
+          {renderContent()}
+        </div>
 
-        <section>
-          <h2 className="text-2xl font-semibold mb-4">
-            Konfigurasi GRUB
-          </h2>
-
-          <CodeBlock
-            code={`sudo nano /etc/default/grub
-sudo update-grub`}
-          />
-        </section>
-      </section>
-    </main>
+        {/* Footer CTA */}
+        <div
+          data-animate
+          className="mt-12 bg-gradient-to-r from-accent/20 to-orange-500/20 border border-accent/30 rounded-xl p-8 text-center"
+        >
+          <h3 className="text-2xl font-bold text-white mb-4">
+            Butuh Bantuan?
+          </h3>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a className="px-6 py-3 bg-accent text-primary rounded-lg font-semibold flex items-center gap-2">
+              <Users className="w-5 h-5" /> Discord
+            </a>
+            <a className="px-6 py-3 border border-accent text-accent rounded-lg font-semibold flex items-center gap-2">
+              <Zap className="w-5 h-5" /> GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
   )
 }

@@ -36,21 +36,21 @@ export default function Hero() {
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center px-4 py-2 rounded-full bg-accent/10 border border-accent/30 text-accent mb-6 animate-pulse-glow">
             <span className="w-2 h-2 bg-accent rounded-full mr-2 animate-pulse"></span>
-            Sistem Operasi Khusus Kampus
+            Building Educational Based Accessible System
           </div>
           
           <h1 className="text-5xl md:text-7xl font-bold mb-6">
             <span className="bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">
-              ITENAS
+              BEBAS
             </span>
-            <span className="block bg-gradient-to-r from-accent to-orange-400 bg-clip-text text-transparent">
+            <span className="block text-3xl md:text-4xl font-normal text-gray-300">
               Custom OS
             </span>
           </h1>
           
           <p className="text-xl text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed">
-            Sistem operasi berbasis <span className="text-accent font-semibold">Debian</span> yang dikustomisasi untuk kebutuhan pembelajaran,
-            praktikum, dan penelitian di lingkungan <span className="text-blue-400 font-semibold">Institut Teknologi Nasional Bandung</span>.
+            Sistem operasi <span className="text-accent font-semibold">terbuka, ringan, dan fleksibel</span> untuk pembelajaran dan pengembangan.
+            Dibangun khusus untuk memenuhi kebutuhan akademik <span className="text-orange-400 font-semibold">Institut Teknologi Nasional Bandung</span>.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
@@ -64,14 +64,14 @@ export default function Hero() {
               <div className="absolute inset-0 bg-gradient-to-r from-orange-500 to-accent translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
             </button>
             
-            <button className="group border-2 border-accent text-accent px-8 py-4 rounded-xl font-semibold text-lg hover:bg-accent/10 transition-all duration-300 transform hover:-translate-y-1">
+            <a href="/dokumentasi" className="group border-2 border-accent text-accent px-8 py-4 rounded-xl font-semibold text-lg hover:bg-accent/10 transition-all duration-300 transform hover:-translate-y-1">
               <span className="flex items-center">
                 <svg className="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
                 Lihat Dokumentasi
               </span>
-            </button>
+            </a>
           </div>
           
           <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">

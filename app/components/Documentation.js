@@ -44,20 +44,6 @@ export default function Documentation() {
       icon: Code,
       color: "from-green-500/20 to-emerald-500/20"
     },
-    {
-      title: "Panduan Instalasi",
-      desc: "Step-by-step guide instalasi OS",
-      size: "PDF",
-      icon: BookOpen,
-      color: "from-purple-500/20 to-pink-500/20"
-    },
-    {
-      title: "API Documentation",
-      desc: "Dokumentasi sistem dan konfigurasi",
-      size: "Web",
-      icon: Wrench,
-      color: "from-yellow-500/20 to-orange-500/20"
-    }
   ]
 
   const faqs = [
@@ -90,8 +76,6 @@ export default function Documentation() {
   const tutorials = [
     { title: "Installation Guide", duration: "10 min", level: "Beginner" },
     { title: "Customization", duration: "15 min", level: "Intermediate" },
-    { title: "Troubleshooting", duration: "20 min", level: "Advanced" },
-    { title: "Development Setup", duration: "25 min", level: "Expert" }
   ]
 
   return (
@@ -109,7 +93,7 @@ export default function Documentation() {
             Dokumentasi & Panduan
           </h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Semua yang perlu Anda ketahui untuk memulai dengan ITENAS Custom OS
+            Semua yang perlu Anda ketahui untuk memulai dengan BEBAS Custom OS
           </p>
         </div>
         
