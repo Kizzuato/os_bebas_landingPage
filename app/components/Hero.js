@@ -49,7 +49,7 @@ export default function Hero() {
           </h1>
           
           <p className="text-xl text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed">
-            Sistem operasi berbasis <span className="text-accent font-semibold">openEuler</span> yang dikustomisasi untuk kebutuhan pembelajaran,
+            Sistem operasi berbasis <span className="text-accent font-semibold">Debian</span> yang dikustomisasi untuk kebutuhan pembelajaran,
             praktikum, dan penelitian di lingkungan <span className="text-blue-400 font-semibold">Institut Teknologi Nasional Bandung</span>.
           </p>
           
@@ -76,7 +76,7 @@ export default function Hero() {
           
           <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              { label: 'Basis Sistem', value: 'openEuler' },
+              { label: 'Basis Sistem', value: 'Debian' },
               { label: 'Desktop', value: 'GNOME Custom' },
               { label: 'Arsitektur', value: 'x86_64' },
               { label: 'Ukuran ISO', value: '2.8 GB' }

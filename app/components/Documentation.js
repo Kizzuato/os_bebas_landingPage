@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { Book, Code, BookOpen, Wrench } from 'lucide-react'
 
 export default function Documentation() {
   const itemsRef = useRef([])
@@ -33,28 +34,28 @@ export default function Documentation() {
       title: "Laporan Lengkap",
       desc: "PDF dokumentasi proyek secara detail",
       size: "15 MB",
-      icon: "📘",
+      icon: Book,
       color: "from-blue-500/20 to-cyan-500/20"
     },
     {
       title: "Source Code",
       desc: "Repository GitHub dengan semua script",
       size: "Git",
-      icon: "💻",
+      icon: Code,
       color: "from-green-500/20 to-emerald-500/20"
     },
     {
       title: "Panduan Instalasi",
       desc: "Step-by-step guide instalasi OS",
       size: "PDF",
-      icon: "📖",
+      icon: BookOpen,
       color: "from-purple-500/20 to-pink-500/20"
     },
     {
       title: "API Documentation",
       desc: "Dokumentasi sistem dan konfigurasi",
       size: "Web",
-      icon: "🔧",
+      icon: Wrench,
       color: "from-yellow-500/20 to-orange-500/20"
     }
   ]
@@ -66,7 +67,7 @@ export default function Documentation() {
     },
     {
       q: "Bisakah diupdate seperti Ubuntu?",
-      a: "Ya, menggunakan repository default Ubuntu/openEuler. Sistem dapat diupdate secara reguler melalui package manager apt."
+      a: "Ya, menggunakan repository default Ubuntu/Debian. Sistem dapat diupdate secara reguler melalui package manager apt."
     },
     {
       q: "Cocok untuk pemula?",
@@ -126,7 +127,7 @@ export default function Documentation() {
                   <div className="bg-secondary/40 backdrop-blur-sm border border-gray-800 rounded-2xl p-6 hover:border-accent/50 transition-all duration-500 hover:scale-[1.02]">
                     <div className="flex items-start mb-4">
                       <div className={`w-14 h-14 rounded-xl ${resource.color} flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300`}>
-                        <span className="text-2xl">{resource.icon}</span>
+                        <resource.icon className="w-6 h-6 text-white" />
                       </div>
                       <div className="flex-1">
                         <h4 className="text-xl font-bold text-white mb-2">{resource.title}</h4>

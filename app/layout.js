@@ -4,7 +4,7 @@ import Footer from './components/Footer'
 
 export const metadata = {
   title: 'ITENAS Custom OS - Sistem Operasi Akademik',
-  description: 'Sistem operasi kustom berbasis openEuler untuk kebutuhan pembelajaran ITENAS Bandung',
+  description: 'Sistem operasi kustom berbasis Debian untuk kebutuhan pembelajaran ITENAS Bandung',
 }
 
 export default function RootLayout({ children }) {

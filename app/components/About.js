@@ -95,7 +95,7 @@ export default function About() {
           <h3 className="text-2xl font-bold mb-8 text-center text-white">Teknologi & Tools</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              { name: 'openEuler', desc: 'Base System', color: 'bg-red-500/20' },
+              { name: 'Debian', desc: 'Base System', color: 'bg-red-500/20' },
               { name: 'GNOME', desc: 'Desktop Env', color: 'bg-blue-500/20' },
               { name: 'Cubic', desc: 'ISO Builder', color: 'bg-green-500/20' },
               { name: 'Systemback', desc: 'Backup Tool', color: 'bg-purple-500/20' }

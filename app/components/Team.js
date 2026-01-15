@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { Mail, Github, Linkedin } from 'lucide-react'
 
 export default function Team() {
   const membersRef = useRef([])
@@ -139,18 +140,21 @@ export default function Team() {
                 {/* Social links */}
                 <div className="flex justify-center space-x-4">
                   {[
-                    { icon: '📧', label: 'Email' },
-                    { icon: '💼', label: 'GitHub' },
-                    { icon: '📱', label: 'LinkedIn' }
-                  ].map((social, idx) => (
-                    <button
-                      key={idx}
-                      className="w-10 h-10 bg-gray-800/50 rounded-lg flex items-center justify-center text-gray-400 hover:text-accent hover:bg-accent/10 transition-all duration-300"
-                      title={social.label}
-                    >
-                      <span className="text-lg">{social.icon}</span>
-                    </button>
-                  ))}
+                    { icon: Mail, label: 'Email' },
+                    { icon: Github, label: 'GitHub' },
+                    { icon: Linkedin, label: 'LinkedIn' }
+                  ].map((social, idx) => {
+                    const IconComponent = social.icon
+                    return (
+                      <button
+                        key={idx}
+                        className="w-10 h-10 bg-gray-800/50 rounded-lg flex items-center justify-center text-gray-400 hover:text-accent hover:bg-accent/10 transition-all duration-300"
+                        title={social.label}
+                      >
+                        <IconComponent className="w-5 h-5" />
+                      </button>
+                    )
+                  })}
                 </div>
               </div>
             </div>

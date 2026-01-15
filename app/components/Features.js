@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { Palette, Package, Zap, Tag, Wrench, BookMarked } from 'lucide-react'
 
 export default function Features() {
   const cardsRef = useRef([])
@@ -30,37 +31,37 @@ export default function Features() {
   const features = [
     {
       title: "UI/UX Kustomisasi",
-      icon: "🎨",
+      icon: Palette,
       items: ["Tema khas ITENAS", "Ikon custom", "Wallpaper kampus", "Plymouth boot screen"],
       gradient: "from-purple-500/20 to-pink-500/20"
     },
     {
       title: "Aplikasi Terpasang",
-      icon: "📦",
+      icon: Package,
       items: ["Firefox", "VLC Media Player", "LibreOffice", "GIMP", "VS Code"],
       gradient: "from-green-500/20 to-emerald-500/20"
     },
     {
       title: "Optimasi Sistem",
-      icon: "⚡",
+      icon: Zap,
       items: ["Minimal services", "Driver kompatibel", "Update security", "Konfigurasi jaringan"],
       gradient: "from-yellow-500/20 to-orange-500/20"
     },
     {
       title: "Rebranding",
-      icon: "🏷️",
+      icon: Tag,
       items: ["GRUB theme custom", "Login screen ITENAS", "MOTD khusus", "Nama distro"],
       gradient: "from-blue-500/20 to-cyan-500/20"
     },
     {
       title: "Build & Distro",
-      icon: "🔧",
+      icon: Wrench,
       items: ["ISO installer", "Live USB support", "Repository default", "Dokumentasi"],
       gradient: "from-red-500/20 to-rose-500/20"
     },
     {
       title: "Edukasi",
-      icon: "📚",
+      icon: BookMarked,
       items: ["Panduan lengkap", "Source code terbuka", "Tutorial modifikasi", "FAQ"],
       gradient: "from-indigo-500/20 to-violet-500/20"
     }
@@ -93,7 +94,7 @@ export default function Features() {
             >
               <div className="flex items-start mb-6">
                 <div className={`w-14 h-14 rounded-xl ${feature.gradient} flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300`}>
-                  <span className="text-2xl">{feature.icon}</span>
+                  <feature.icon className="w-6 h-6 text-white" />
                 </div>
                 <h3 className="text-xl font-bold text-white pt-2">{feature.title}</h3>
               </div>

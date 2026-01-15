@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { Github, MessageCircle, Facebook, Instagram, Youtube } from 'lucide-react'
 
 export default function Footer() {
   const footerRef = useRef(null)
@@ -51,11 +52,11 @@ export default function Footer() {
   }
 
   const socials = [
-    { icon: '🐙', label: 'GitHub', href: '#' },
-    { icon: '💬', label: 'Discord', href: '#' },
-    { icon: '📘', label: 'Facebook', href: '#' },
-    { icon: '📷', label: 'Instagram', href: '#' },
-    { icon: '🎬', label: 'YouTube', href: '#' }
+    { icon: Github, label: 'GitHub', href: '#' },
+    { icon: MessageCircle, label: 'Discord', href: '#' },
+    { icon: Facebook, label: 'Facebook', href: '#' },
+    { icon: Instagram, label: 'Instagram', href: '#' },
+    { icon: Youtube, label: 'YouTube', href: '#' }
   ]
 
   return (
@@ -88,16 +89,19 @@ export default function Footer() {
               
               {/* Social links */}
               <div className="flex space-x-4 mb-8">
-                {socials.map((social, idx) => (
-                  <a
-                    key={idx}
-                    href={social.href}
-                    className="w-10 h-10 bg-secondary border border-gray-800 rounded-lg flex items-center justify-center text-gray-400 hover:text-accent hover:border-accent/50 hover:bg-accent/10 transition-all duration-300"
-                    title={social.label}
-                  >
-                    <span className="text-lg">{social.icon}</span>
-                  </a>
-                ))}
+                {socials.map((social, idx) => {
+                  const IconComponent = social.icon
+                  return (
+                    <a
+                      key={idx}
+                      href={social.href}
+                      className="w-10 h-10 bg-secondary border border-gray-800 rounded-lg flex items-center justify-center text-gray-400 hover:text-accent hover:border-accent/50 hover:bg-accent/10 transition-all duration-300"
+                      title={social.label}
+                    >
+                      <IconComponent className="w-5 h-5" />
+                    </a>
+                  )
+                })}
               </div>
               
               {/* Newsletter */}
@@ -154,7 +158,7 @@ export default function Footer() {
             </div>
             
             <div className="flex flex-wrap gap-4 text-sm text-gray-500">
-              <span>openEuler™</span>
+              <span>Debian™</span>
               <span>•</span>
               <span>Ubuntu®</span>
               <span>•</span>
