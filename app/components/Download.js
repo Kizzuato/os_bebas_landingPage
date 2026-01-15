@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { HardDrive, Disc3, Zap, Plug } from "lucide-react";
+const DOWNLOAD_LINK =
+  "https://drive.google.com/file/d/1qzOyRpMuOygNeG9e-55ZYUcBjRH9RN47/view?usp=drive_link";
+
 
 export default function Download() {
   const sectionRef = useRef(null);
@@ -175,6 +178,7 @@ export default function Download() {
                       </div>
 
                       <div className="mt-8 pt-8 border-t border-gray-800">
+                        <a href={DOWNLOAD_LINK} target="_blank" rel="noopener noreferrer">
                         <button className="group relative overflow-hidden w-full bg-gradient-to-r from-accent to-orange-500 text-white py-4 rounded-xl font-semibold text-lg hover:shadow-xl hover:shadow-orange-500/30 transition-all duration-300">
                           <span className="relative z-10 flex items-center justify-center">
                             <svg
@@ -194,6 +198,7 @@ export default function Download() {
                           </span>
                           <div className="absolute inset-0 bg-gradient-to-r from-orange-500 to-accent translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
                         </button>
+                        </a>
 
                         <div className="mt-4 text-center">
                           <a

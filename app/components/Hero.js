@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+const DOWNLOAD_LINK = "https://drive.google.com/file/d/1qzOyRpMuOygNeG9e-55ZYUcBjRH9RN47/view?usp=drive_link";
 
 export default function Hero() {
   const heroRef = useRef(null)
@@ -54,6 +55,7 @@ export default function Hero() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
+            <a href={DOWNLOAD_LINK} target="_blank" rel="noopener noreferrer">
             <button className="group relative overflow-hidden bg-gradient-to-r from-accent to-orange-500 text-white px-8 py-4 rounded-xl font-semibold text-lg hover:shadow-xl hover:shadow-orange-500/30 transition-all duration-300 transform hover:-translate-y-1">
               <span className="relative z-10 flex items-center">
                 <svg className="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -63,6 +65,7 @@ export default function Hero() {
               </span>
               <div className="absolute inset-0 bg-gradient-to-r from-orange-500 to-accent translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
             </button>
+            </a>
             
             <a href="/dokumentasi" className="group border-2 border-accent text-accent px-8 py-4 rounded-xl font-semibold text-lg hover:bg-accent/10 transition-all duration-300 transform hover:-translate-y-1">
               <span className="flex items-center">
