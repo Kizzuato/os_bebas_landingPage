@@ -1,6 +1,6 @@
-'use client'
+"use client";
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState } from "react";
 import {
   BookOpen,
   Download,
@@ -13,20 +13,20 @@ import {
   Zap,
   Shield,
   Lightbulb,
-  Users
-} from 'lucide-react'
+  Users,
+} from "lucide-react";
 
 /* =========================
    Reusable Code Block
 ========================= */
-function CodeBlock({ code, id, language = 'bash', description }) {
-  const [copied, setCopied] = useState(false)
+function CodeBlock({ code, id, language = "bash", description }) {
+  const [copied, setCopied] = useState(false);
 
   const copyCode = () => {
-    navigator.clipboard.writeText(code)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
-  }
+    navigator.clipboard.writeText(code);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   return (
     <div className="mb-4">
@@ -53,12 +53,12 @@ function CodeBlock({ code, id, language = 'bash', description }) {
         </pre>
       </div>
     </div>
-  )
+  );
 }
 
 export default function DokumentasiPage() {
-  const [activeTab, setActiveTab] = useState('overview')
-  const [expandedFaq, setExpandedFaq] = useState(null)
+  const [activeTab, setActiveTab] = useState("overview");
+  const [expandedFaq, setExpandedFaq] = useState(null);
 
   /* =========================
      Global Animation Observer
@@ -68,38 +68,38 @@ export default function DokumentasiPage() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.remove('opacity-0')
-            entry.target.classList.add('animate-fadeInUp')
-            observer.unobserve(entry.target)
+            entry.target.classList.remove("opacity-0");
+            entry.target.classList.add("animate-fadeInUp");
+            observer.unobserve(entry.target);
           }
-        })
+        });
       },
       { threshold: 0.1 }
-    )
+    );
 
-    const elements = document.querySelectorAll('[data-animate]')
+    const elements = document.querySelectorAll("[data-animate]");
     elements.forEach((el) => {
-      el.classList.add('opacity-0')
-      observer.observe(el)
-    })
+      el.classList.add("opacity-0");
+      observer.observe(el);
+    });
 
-    return () => observer.disconnect()
-  }, [activeTab])
+    return () => observer.disconnect();
+  }, [activeTab]);
 
   const tabs = [
-    { id: 'overview', label: 'Pengantar', icon: BookOpen },
-    { id: 'installation', label: 'Instalasi', icon: Download },
-    { id: 'configuration', label: 'Konfigurasi', icon: Settings },
-    { id: 'troubleshooting', label: 'Troubleshooting', icon: Terminal },
-    { id: 'faq', label: 'FAQ', icon: HelpCircle }
-  ]
+    { id: "overview", label: "Pengantar", icon: BookOpen },
+    { id: "installation", label: "Instalasi", icon: Download },
+    { id: "configuration", label: "Konfigurasi", icon: Settings },
+    { id: "troubleshooting", label: "Troubleshooting", icon: Terminal },
+    { id: "faq", label: "FAQ", icon: HelpCircle },
+  ];
 
   /* =========================
      Render Content
   ========================= */
   const renderContent = () => {
     switch (activeTab) {
-      case 'overview':
+      case "overview":
         return (
           <div className="space-y-8">
             <div data-animate>
@@ -109,7 +109,7 @@ export default function DokumentasiPage() {
               <p className="text-gray-300 leading-relaxed mb-6">
                 <span className="text-accent font-semibold">
                   BEBAS (Building Educational Based Accessible System)
-                </span>{' '}
+                </span>{" "}
                 adalah sistem operasi Linux modern untuk pembelajaran dan
                 pengembangan teknologi.
               </p>
@@ -141,25 +141,315 @@ export default function DokumentasiPage() {
               </div>
             </div>
           </div>
-        )
+        );
 
-      case 'installation':
+      case "installation":
         return (
-          <div className="space-y-8">
+          <div className="space-y-12">
+            {/* ================== JUDUL ================== */}
             <div data-animate>
               <h2 className="text-3xl font-bold text-white mb-4">
-                Instalasi BEBAS OS
+                Instalasi BEBAS Custom OS (Windows)
               </h2>
-              <CodeBlock
-                id="install-1"
-                code="sudo dd if=bebas-os.iso of=/dev/sdX bs=4M status=progress"
-                description="Buat USB bootable (Linux/Mac)"
-              />
+              <p className="text-gray-300 leading-relaxed">
+                Panduan ini ditujukan untuk pengguna Windows dan pemula. Semua
+                langkah dijelaskan tanpa perintah rumit dan dapat diikuti oleh
+                siapa saja.
+              </p>
+            </div>
+
+            {/* ================== STEP 1 ================== */}
+            <div data-animate>
+              <h3 className="text-2xl font-semibold text-white mb-3">
+                1. Siapkan Peralatan
+              </h3>
+              <ul className="list-disc list-inside text-gray-300 space-y-2">
+                <li>Laptop atau PC berbasis Windows</li>
+                <li>Flashdisk minimal 8 GB</li>
+                <li>File ISO BEBAS Custom OS</li>
+                <li>Aplikasi Rufus (gratis)</li>
+              </ul>
+            </div>
+
+            {/* ================== STEP 2 ================== */}
+            <div data-animate>
+              <h3 className="text-2xl font-semibold text-white mb-3">
+                2. Download Aplikasi Rufus
+              </h3>
+              <p className="text-gray-300 mb-3">
+                Rufus adalah aplikasi sederhana untuk membuat flashdisk
+                installer.
+              </p>
+              <p className="text-gray-400">
+                Unduh Rufus dari situs resminya, lalu jalankan (tidak perlu
+                install).
+              </p>
+            </div>
+
+            {/* ================== STEP 3 ================== */}
+            <div data-animate>
+              <h3 className="text-2xl font-semibold text-white mb-3">
+                3. Membuat Flashdisk Installer
+              </h3>
+
+              <ol className="list-decimal list-inside text-gray-300 space-y-3">
+                <li>Colokkan flashdisk ke komputer</li>
+                <li>
+                  Buka aplikasi <b>Rufus</b>
+                </li>
+                <li>
+                  Pada bagian <b>Device</b>, pilih flashdisk Anda
+                </li>
+                <li>
+                  Klik <b>Select</b>, lalu pilih file ISO BEBAS OS
+                </li>
+                <li>Biarkan pengaturan default</li>
+                <li>
+                  Klik <b>Start</b> dan tunggu sampai selesai
+                </li>
+              </ol>
+
+              <p className="text-yellow-400 text-sm mt-4">
+                ⚠️ Semua data di flashdisk akan terhapus.
+              </p>
+            </div>
+
+            {/* ================== STEP 4 ================== */}
+            <div data-animate>
+              <h3 className="text-2xl font-semibold text-white mb-3">
+                4. Boot dari Flashdisk
+              </h3>
+              <p className="text-gray-300 mb-4">
+                Setelah flashdisk selesai dibuat:
+              </p>
+              <ol className="list-decimal list-inside text-gray-300 space-y-2">
+                <li>Restart komputer</li>
+                <li>
+                  Tekan tombol <b>F12 / F10 / ESC</b> saat menyala
+                </li>
+                <li>Pilih flashdisk sebagai boot device</li>
+              </ol>
+            </div>
+
+            {/* ================== STEP 5 ================== */}
+            <div data-animate>
+              <h3 className="text-2xl font-semibold text-white mb-3">
+                5. Mulai Instalasi
+              </h3>
+              <p className="text-gray-300 mb-4">Setelah masuk BEBAS OS:</p>
+              <ul className="list-disc list-inside text-gray-300 space-y-2">
+                <li>Pilih bahasa</li>
+                <li>
+                  Klik <b>Install BEBAS OS</b>
+                </li>
+                <li>Ikuti petunjuk di layar</li>
+              </ul>
+            </div>
+
+            {/* ================== STEP 6 ================== */}
+            <div data-animate>
+              <h3 className="text-2xl font-semibold text-white mb-3">
+                6. Pengaturan Dasar
+              </h3>
+              <p className="text-gray-300 mb-4">
+                Saat instalasi, Anda akan diminta:
+              </p>
+              <ul className="list-disc list-inside text-gray-300 space-y-2">
+                <li>Memilih zona waktu</li>
+                <li>Mengatur username & password</li>
+                <li>Memilih metode instalasi disk (otomatis)</li>
+              </ul>
+
+              <p className="text-green-400 text-sm mt-3">
+                ✔ Disarankan memilih instalasi otomatis untuk pemula
+              </p>
+            </div>
+
+            {/* ================== STEP 7 ================== */}
+            <div data-animate>
+              <h3 className="text-2xl font-semibold text-white mb-3">
+                7. Selesai & Masuk Sistem
+              </h3>
+              <p className="text-gray-300 mb-4">Setelah instalasi selesai:</p>
+              <ul className="list-disc list-inside text-gray-300 space-y-2">
+                <li>
+                  Klik <b>Restart</b>
+                </li>
+                <li>Cabut flashdisk</li>
+                <li>Login ke BEBAS Custom OS</li>
+              </ul>
+            </div>
+
+            {/* ================== PENUTUP ================== */}
+            <div
+              data-animate
+              className="bg-accent/10 border border-accent/30 rounded-xl p-6"
+            >
+              <h3 className="text-xl font-semibold text-white mb-2">
+                🎉 Instalasi Berhasil
+              </h3>
+              <p className="text-gray-300">
+                Anda telah berhasil menginstal BEBAS Custom OS menggunakan
+                Windows. Sistem siap digunakan untuk belajar dan kebutuhan
+                akademik.
+              </p>
             </div>
           </div>
-        )
+        );
+        return (
+          <div className="space-y-12">
+            {/* ================== JUDUL ================== */}
+            <div data-animate>
+              <h2 className="text-3xl font-bold text-white mb-4">
+                Instalasi BEBAS Custom OS (Windows)
+              </h2>
+              <p className="text-gray-300 leading-relaxed">
+                Panduan ini ditujukan untuk pengguna Windows dan pemula. Semua
+                langkah dijelaskan tanpa perintah rumit dan dapat diikuti oleh
+                siapa saja.
+              </p>
+            </div>
 
-      case 'configuration':
+            {/* ================== STEP 1 ================== */}
+            <div data-animate>
+              <h3 className="text-2xl font-semibold text-white mb-3">
+                1. Siapkan Peralatan
+              </h3>
+              <ul className="list-disc list-inside text-gray-300 space-y-2">
+                <li>Laptop atau PC berbasis Windows</li>
+                <li>Flashdisk minimal 8 GB</li>
+                <li>File ISO BEBAS Custom OS</li>
+                <li>Aplikasi Rufus (gratis)</li>
+              </ul>
+            </div>
+
+            {/* ================== STEP 2 ================== */}
+            <div data-animate>
+              <h3 className="text-2xl font-semibold text-white mb-3">
+                2. Download Aplikasi Rufus
+              </h3>
+              <p className="text-gray-300 mb-3">
+                Rufus adalah aplikasi sederhana untuk membuat flashdisk
+                installer.
+              </p>
+              <p className="text-gray-400">
+                Unduh Rufus dari situs resminya, lalu jalankan (tidak perlu
+                install).
+              </p>
+            </div>
+
+            {/* ================== STEP 3 ================== */}
+            <div data-animate>
+              <h3 className="text-2xl font-semibold text-white mb-3">
+                3. Membuat Flashdisk Installer
+              </h3>
+
+              <ol className="list-decimal list-inside text-gray-300 space-y-3">
+                <li>Colokkan flashdisk ke komputer</li>
+                <li>
+                  Buka aplikasi <b>Rufus</b>
+                </li>
+                <li>
+                  Pada bagian <b>Device</b>, pilih flashdisk Anda
+                </li>
+                <li>
+                  Klik <b>Select</b>, lalu pilih file ISO BEBAS OS
+                </li>
+                <li>Biarkan pengaturan default</li>
+                <li>
+                  Klik <b>Start</b> dan tunggu sampai selesai
+                </li>
+              </ol>
+
+              <p className="text-yellow-400 text-sm mt-4">
+                ⚠️ Semua data di flashdisk akan terhapus.
+              </p>
+            </div>
+
+            {/* ================== STEP 4 ================== */}
+            <div data-animate>
+              <h3 className="text-2xl font-semibold text-white mb-3">
+                4. Boot dari Flashdisk
+              </h3>
+              <p className="text-gray-300 mb-4">
+                Setelah flashdisk selesai dibuat:
+              </p>
+              <ol className="list-decimal list-inside text-gray-300 space-y-2">
+                <li>Restart komputer</li>
+                <li>
+                  Tekan tombol <b>F12 / F10 / ESC</b> saat menyala
+                </li>
+                <li>Pilih flashdisk sebagai boot device</li>
+              </ol>
+            </div>
+
+            {/* ================== STEP 5 ================== */}
+            <div data-animate>
+              <h3 className="text-2xl font-semibold text-white mb-3">
+                5. Mulai Instalasi
+              </h3>
+              <p className="text-gray-300 mb-4">Setelah masuk BEBAS OS:</p>
+              <ul className="list-disc list-inside text-gray-300 space-y-2">
+                <li>Pilih bahasa</li>
+                <li>
+                  Klik <b>Install BEBAS OS</b>
+                </li>
+                <li>Ikuti petunjuk di layar</li>
+              </ul>
+            </div>
+
+            {/* ================== STEP 6 ================== */}
+            <div data-animate>
+              <h3 className="text-2xl font-semibold text-white mb-3">
+                6. Pengaturan Dasar
+              </h3>
+              <p className="text-gray-300 mb-4">
+                Saat instalasi, Anda akan diminta:
+              </p>
+              <ul className="list-disc list-inside text-gray-300 space-y-2">
+                <li>Memilih zona waktu</li>
+                <li>Mengatur username & password</li>
+                <li>Memilih metode instalasi disk (otomatis)</li>
+              </ul>
+
+              <p className="text-green-400 text-sm mt-3">
+                ✔ Disarankan memilih instalasi otomatis untuk pemula
+              </p>
+            </div>
+
+            {/* ================== STEP 7 ================== */}
+            <div data-animate>
+              <h3 className="text-2xl font-semibold text-white mb-3">
+                7. Selesai & Masuk Sistem
+              </h3>
+              <p className="text-gray-300 mb-4">Setelah instalasi selesai:</p>
+              <ul className="list-disc list-inside text-gray-300 space-y-2">
+                <li>
+                  Klik <b>Restart</b>
+                </li>
+                <li>Cabut flashdisk</li>
+                <li>Login ke BEBAS Custom OS</li>
+              </ul>
+            </div>
+
+            {/* ================== PENUTUP ================== */}
+            <div
+              data-animate
+              className="bg-accent/10 border border-accent/30 rounded-xl p-6"
+            >
+              <h3 className="text-xl font-semibold text-white mb-2">
+                🎉 Instalasi Berhasil
+              </h3>
+              <p className="text-gray-300">
+                Anda telah berhasil menginstal BEBAS Custom OS menggunakan
+                Windows. Sistem siap digunakan untuk belajar dan kebutuhan
+                akademik.
+              </p>
+            </div>
+          </div>
+        );
+
+      case "configuration":
         return (
           <div className="space-y-8">
             <div data-animate>
@@ -173,12 +463,12 @@ export default function DokumentasiPage() {
               />
             </div>
           </div>
-        )
+        );
 
-      case 'troubleshooting':
+      case "troubleshooting":
         return (
           <div className="space-y-6">
-            {['Boot lambat', 'WiFi tidak terdeteksi', 'Masalah grafis'].map(
+            {["Boot lambat", "WiFi tidak terdeteksi", "Masalah grafis"].map(
               (item, i) => (
                 <div
                   key={i}
@@ -193,20 +483,20 @@ export default function DokumentasiPage() {
               )
             )}
           </div>
-        )
+        );
 
-      case 'faq':
+      case "faq":
         return (
           <div className="space-y-3">
             {[
               {
-                q: 'Apakah BEBAS gratis?',
-                a: 'Ya, BEBAS 100% gratis dan open-source.'
+                q: "Apakah BEBAS gratis?",
+                a: "Ya, BEBAS 100% gratis dan open-source.",
               },
               {
-                q: 'Bisa dual boot?',
-                a: 'Bisa, GRUB akan mendeteksi Windows otomatis.'
-              }
+                q: "Bisa dual boot?",
+                a: "Bisa, GRUB akan mendeteksi Windows otomatis.",
+              },
             ].map((item, idx) => (
               <div
                 key={idx}
@@ -222,7 +512,7 @@ export default function DokumentasiPage() {
                   <span className="text-white font-semibold">{item.q}</span>
                   <ChevronDown
                     className={`w-5 h-5 text-accent transition-transform ${
-                      expandedFaq === idx ? 'rotate-180' : ''
+                      expandedFaq === idx ? "rotate-180" : ""
                     }`}
                   />
                 </button>
@@ -232,12 +522,12 @@ export default function DokumentasiPage() {
               </div>
             ))}
           </div>
-        )
+        );
 
       default:
-        return null
+        return null;
     }
-  }
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary via-secondary to-gray-900 pt-24 pb-12">
@@ -256,21 +546,21 @@ export default function DokumentasiPage() {
         <div data-animate className="mb-8">
           <div className="flex flex-wrap gap-2 bg-secondary/40 p-2 rounded-xl border border-gray-800 w-fit">
             {tabs.map((tab) => {
-              const Icon = tab.icon
+              const Icon = tab.icon;
               return (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all ${
                     activeTab === tab.id
-                      ? 'bg-accent text-primary'
-                      : 'text-gray-300 hover:bg-gray-800/50'
+                      ? "bg-accent text-primary"
+                      : "text-gray-300 hover:bg-gray-800/50"
                   }`}
                 >
                   <Icon className="w-4 h-4" />
                   <span className="hidden sm:inline">{tab.label}</span>
                 </button>
-              )
+              );
             })}
           </div>
         </div>
@@ -285,9 +575,7 @@ export default function DokumentasiPage() {
           data-animate
           className="mt-12 bg-gradient-to-r from-accent/20 to-orange-500/20 border border-accent/30 rounded-xl p-8 text-center"
         >
-          <h3 className="text-2xl font-bold text-white mb-4">
-            Butuh Bantuan?
-          </h3>
+          <h3 className="text-2xl font-bold text-white mb-4">Butuh Bantuan?</h3>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a className="px-6 py-3 bg-accent text-primary rounded-lg font-semibold flex items-center gap-2">
               <Users className="w-5 h-5" /> Discord
@@ -299,5 +587,5 @@ export default function DokumentasiPage() {
         </div>
       </div>
     </div>
-  )
+  );
 }
